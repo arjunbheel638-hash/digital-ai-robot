@@ -1,0 +1,23 @@
+name: Digital AI Robot
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+    - cron: '0 9 * * *'
+    - cron: '0 14 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-robot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Code Lao
+        uses: actions/checkout@v4
+      - name: Python Lagao
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Robot Chalao
+        run: |
+          python robot.py
+          echo "Aaj Ki Video Ka Kaam Ho Gaya!"
